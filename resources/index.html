@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kho biểu mẫu &amp; Dữ liệu thực hành (Tham khảo) · Quản trị trường học số</title>
+  <style>
+    :root{
+      --navy-deep:#0b192c;--navy:#1b365d;--cobalt:#2563eb;--cobalt-soft:#eff6ff;--cobalt-border:#dbeafe;
+      --gold:#c59b27;--gold-soft:#fef9eb;--gold-border:#f3dfa2;--bg:#f5f7fa;--surface:#ffffff;
+      --ink:#0f172a;--ink-2:#334155;--muted:#64748b;--border:#e2e8f0;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.64 "Segoe UI Variable","Segoe UI",-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+    .gold-stripe{height:3px;background:linear-gradient(90deg,#9c7615,#e3be53 50%,#b48a1e)}
+    .wrap{max-width:72rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+    header{
+      background:
+        radial-gradient(circle at 86% 15%,rgba(197,155,39,.18) 0%,transparent 42%),
+        linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 62%,#204070 100%);
+      color:#fff;padding:2.3rem 0 2.5rem;position:relative;overflow:hidden;
+    }
+    header::before{
+      content:"";position:absolute;inset:0;
+      background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+      background-size:28px 28px;pointer-events:none;
+    }
+    header .wrap{position:relative;z-index:1}
+    .tag{display:inline-block;color:#fde68a;background:rgba(255,255,255,.08);border:1px solid rgba(253,230,138,.26);padding:.26rem .8rem;border-radius:999px;font-size:.73rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
+    h1{font-size:clamp(1.85rem,3.8vw,2.65rem);margin:.6rem 0 .45rem;letter-spacing:-.025em;font-weight:800;line-height:1.18}
+    .lead{max-width:62ch;color:rgba(226,232,240,.88);margin:0 0 1.35rem;font-size:1rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:.45rem;background:linear-gradient(135deg,#e3be53,#c59b27);color:var(--navy-deep);min-height:42px;padding:.55rem 1.25rem;border-radius:9px;text-decoration:none;font-weight:750;font-size:.92rem;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
+    .btn:hover{filter:brightness(1.06)}
+    .back{display:inline-flex;align-items:center;gap:.35rem;min-height:42px;padding:.55rem 1.05rem;border-radius:9px;color:#fff;text-decoration:none;font-weight:650;font-size:.92rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
+    .back:hover{background:rgba(255,255,255,.16)}
+    main{padding:2rem 0 3.5rem}
+    .note{border:1px solid var(--gold-border);border-left:3.5px solid var(--gold);padding:.9rem 1.15rem;background:var(--gold-soft);color:#854d0e;margin-bottom:1.65rem;border-radius:11px;font-size:.93rem}
+    .shelf{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.55rem;margin-bottom:1.25rem;box-shadow:0 1px 3px rgba(11,25,44,.05),0 6px 18px -8px rgba(11,25,44,.07)}
+    .shelf-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;padding-bottom:.95rem;margin-bottom:1rem;border-bottom:1px solid #f1f5f9}
+    .shelf-kicker{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);margin-bottom:.2rem}
+    h2{font-size:1.22rem;margin:0;color:var(--navy-deep);font-weight:800;letter-spacing:-.015em}
+    .shelf-desc{color:var(--muted);font-size:.9rem;margin:0}
+    .file-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.85rem}
+    .file-card{
+      display:flex;align-items:center;justify-content:space-between;gap:.9rem;padding:.95rem 1.05rem;
+      border:1px solid var(--border);border-radius:11px;background:#fcfdff;text-decoration:none;color:var(--ink);
+      transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease;
+    }
+    .file-card:hover{transform:translateY(-2px);background:var(--cobalt-soft);border-color:var(--cobalt-border);box-shadow:0 8px 20px -10px rgba(11,25,44,.14)}
+    .file-left{display:flex;align-items:flex-start;gap:.75rem;min-width:0}
+    .file-ico{width:2.1rem;height:2.1rem;border-radius:8px;background:var(--cobalt-soft);color:var(--navy);border:1px solid var(--cobalt-border);display:grid;place-items:center;flex:0 0 auto;margin-top:.08rem}
+    .file-name{font-weight:650;font-size:.92rem;color:var(--navy-deep);line-height:1.38}
+    .fmt{font:750 .72rem Consolas,monospace;color:var(--navy);background:#fff;border:1px solid var(--border);padding:.22rem .58rem;border-radius:6px;flex:0 0 auto}
+    a:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px}
+    footer{font-size:.86rem;color:var(--muted);padding:1.6rem 0 2.4rem;border-top:1px solid var(--border);background:#fff}
+  </style>
+</head>
+<body>
+  <div class="gold-stripe" aria-hidden="true"></div>
+  <header>
+    <div class="wrap">
+      <div class="tag">Tài liệu tham khảo &amp; thực hành (không phải ấn phẩm do Học viện ban hành) · Dữ liệu giả lập</div>
+      <h1>Kho biểu mẫu &amp; Dữ liệu thực hành</h1>
+      <p class="lead">Tải từng biểu mẫu CSV / Markdown để thực hành trên Excel, Google Sheets, Gemini Notebook / NotebookLM hoặc sử dụng hoàn toàn ngoại tuyến.</p>
+      <div class="hero-actions">
+        <a class="btn" download href="./so-thuc-hanh.zip">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Tải trọn bộ ngoại tuyến (.zip)
+        </a>
+        <a class="back" href="../index.html">← Quay lại trang chính</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <aside class="note">
+      <strong>Nguyên tắc an toàn dữ liệu:</strong> Chỉ sử dụng số liệu giả lập. Không nhập họ tên, SĐT, CCCD học sinh hoặc thông tin nội bộ mật. Không dán giá trị bắt đầu bằng dấu <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> vào ô văn bản CSV.
+    </aside>
+
+    <section class="shelf">
+      <div class="shelf-head">
+        <div>
+          <div class="shelf-kicker">Ngăn 01 · Buổi 1–4</div>
+          <h2>Bảng dữ liệu &amp; Quy trình tinh gọn</h2>
+        </div>
+        <p class="shelf-desc">Mở bằng Excel hoặc LibreOffice (UTF-8, dấu phẩy)</p>
+      </div>
+      <div class="file-grid">
+        <a class="file-card" download href="./mau-du-lieu-4-cap.csv"><div class="file-left"><span class="file-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span><span class="file-name">Dữ liệu giả lập 4 cấp học (có lỗi mẫu để làm sạch)</span></div><span class="fmt">CSV</span></a>
+        <a class="file-card" download href="./phieu-b03-kanban.csv"><div class="file-left"><span class="file-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></svg></span><span class="file-name">Mẫu bảng Kanban điều phối công việc 4 cột (Buổi 3)</span></div><span class="fmt">CSV</span></a>
+        <a class="file-card" download href="./phieu-b04-phan-quyen.csv"><div class="file-left"><span class="file-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="file-name">Ma trận phân quyền Xem / Sửa / Duyệt theo vai trò (Buổi 4)</span></div><span class="fmt">CSV</span></a>
+      </div>
+    </section>
+
+    <section class="shelf">
+      <div class="shelf-head">
+        <div>
+          <div class="shelf-kicker">Ngăn 02 · Buổi 5–6</div>
+          <h2>Phòng đọc AI &amp; Đóng gói AI Skill</h2>
+        </div>
+        <p class="shelf-desc">Nguồn chính sách giả lập cho NotebookLM &amp; kiểm thử 3 ca</p>
+      </div>
+      <div class="file-grid">
+        <a class="file-card" download href="./so-tay-ai/01-ho-so-mau.md"><div class="file-left"><span class="file-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="file-name">Bộ trích đoạn quy chế giả lập dùng làm nguồn tra cứu (Buổi 5)</span></div><span class="fmt">MD</span></a>
+        <a class="file-card" download href="./so-tay-ai/02-kiem-chung-trich-dan.md"><div class="file-left"><span class="file-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span class="file-name">Phiếu thực hành kiểm chứng trích dẫn &amp; phát hiện ảo giác (Buổi 5)</span></div><span class="fmt">MD</span></a>
+        <a class="file-card" download href="./phieu-b06-ai-skill.md"><div class="file-left"><span class="file-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="file-name">Mẫu đặc tả AI Skill &amp; 3 kịch bản kiểm thử an toàn (Buổi 6)</span></div><span class="fmt">MD</span></a>
+      </div>
+    </section>
+
+    <section class="shelf">
+      <div class="shelf-head">
+        <div>
+          <div class="shelf-kicker">Ngăn 03 · Buổi 7–8</div>
+          <h2>Dự giờ 20 điểm, Đề án 6 phần &amp; Rubric 40/60</h2>
+        </div>
+        <p class="shelf-desc">Đầy đủ khung chuẩn cho sản phẩm cuối khóa 2026–2030</p>
+      </div>
+      <div class="file-grid">
+        <a class="file-card" download href="./phieu-b07-du-gio.md"><div class="file-left"><span class="file-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><span class="file-name">Phiếu dự giờ hiệu quả sư phạm số &amp; Lộ trình 3 giai đoạn (Buổi 7)</span></div><span class="fmt">MD</span></a>
+        <a class="file-card" download href="./mau-de-an-2026-2030.md"><div class="file-left"><span class="file-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><span class="file-name">Khung Đề án Chuyển đổi số &amp; AI 2026–2030 đủ 6 phần (Buổi 8)</span></div><span class="fmt">MD</span></a>
+        <a class="file-card" download href="./rubric-40-60.csv"><div class="file-left"><span class="file-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span class="file-name">Bảng tự đối chiếu Rubric 40% Quá trình / 60% Đề án (Bảng 18)</span></div><span class="fmt">CSV</span></a>
+        <a class="file-card" download href="./DANH-MUC.md"><div class="file-left"><span class="file-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span><span class="file-name">Danh mục học liệu &amp; ghi chú phạm vi biên soạn</span></div><span class="fmt">MD</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Kho biểu mẫu tham khảo độc lập · Không chứa tài liệu gốc, slide giảng dạy hay hồ sơ thật của cơ sở giáo dục.</div>
+  </footer>
+</body>
+</html>
